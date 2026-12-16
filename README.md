@@ -1,0 +1,114 @@
+# xfeedapi
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/xfeedapi/xfeedapi-python/blob/main/notebooks/x_feed_analysis_and_monitoring.ipynb)
+
+Official Python SDK for **[XFeedAPI](https://xfeedapi.com)** — Public X (Twitter) Data API with sync & async `httpx` clients, 1-line `twitterapi.io` drop-in compatibility, non-expiring PAYG credits ($0.060–$0.080/1K tweets, $0.010/1K followers), 50% cache-hit discounts, Fair Empty `$0` protection, and accountless x402 Base USDC pay-per-request support.
+
+- **Website & Dashboard:** https://xfeedapi.com
+- **API Reference & OpenAPI 3.1:** https://xfeedapi.com/docs
+- **Pricing & Credit Packs:** https://xfeedapi.com/pricing
+- **x402 Base USDC Docs:** https://xfeedapi.com/docs/x402
+- **Google Colab Notebook:** [notebooks/x_feed_analysis_and_monitoring.ipynb](https://colab.research.google.com/github/xfeedapi/xfeedapi-python/blob/main/notebooks/x_feed_analysis_and_monitoring.ipynb)
+
+## Installation
+
+```bash
+pip install xfeedapi
+```
+
+Requires Python 3.9+.
+
+## Quickstart
+
+Create an API key (`xf_...`) at https://xfeedapi.com (includes **10,000 free trial credits**, no credit card required) and set `XFEEDAPI_API_KEY`:
+
+```python
+from xfeedapi import XFeedClient
+
+with XFeedClient() as client:
+    # 1. Public profile lookup
+    profile = client.get_user_info("elonmusk")
+    print(profile["data"]["name"], profile["data"]["followers"])
+    print("Cache:", client.last_response_meta.cache_status, "Credits used:", client.last_response_meta.credits_used)
+
+    # 2. Recent user tweets
+    timeline = client.get_user_last_tweets("elonmusk", include_replies=False)
+    for tweet in timeline["data"]["tweets"][:5]:
+        print(tweet["id"], tweet["text"][:80])
+
+    # 3. Advanced search
+    search = client.advanced_search('from:openai OR "gpt-5" lang:en', query_type="Latest")
+    print("Found tweets:", len(search["tweets"]), "Next cursor:", search.get("next_cursor"))
+```
+
+## Async Client & Batch Hydration
+
+```python
+import asyncio
+from xfeedapi import AsyncXFeedClient
+
+
+async def main() -> None:
+    async with AsyncXFeedClient() as client:
+        tweets, trends = await asyncio.gather(
+            client.get_tweets_by_ids(["1891234567890123456"]),
+            client.get_trends("trending"),
+        )
+        print("Hydrated:", len(tweets["tweets"]), "Trends:", len(trends["trends"]))
+
+
+asyncio.run(main())
+```
+
+## Supported Methods
+
+Every method is available on both `XFeedClient` (sync) and `AsyncXFeedClient` (async):
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `get_user_info(user_name)` / `get_user_info_by_id(user_id)` | `/twitter/user/info`, `/twitter/user/info_by_id` | Public profile by handle or numeric ID |
+| `get_users_by_ids(user_ids)` | `/twitter/user/batch_info_by_ids` | Batch up to 100 profiles per call |
+| `get_user_about(user_name)` | `/twitter/user_about` | Country region, username history, verification date |
+| `get_user_last_tweets(...)` / `get_user_timeline(...)` / `get_user_tweets(...)` | `/twitter/user/*` | User timelines with sticky cursor pagination |
+| `get_user_tweets_and_replies(...)` / `get_user_media(...)` / `get_user_highlights(...)` | `/twitter/user/*` | Replies, media posts, and curated highlights |
+| `get_user_followers(...)` / `get_user_followings(...)` / `get_verified_followers(...)` | `/twitter/user/*` | Paginated followers, followings, verified followers |
+| `get_user_mentions(...)` / `search_users(...)` | `/twitter/user/mentions`, `/twitter/user/search` | Mentions and People search |
+| `get_tweets_by_ids(tweet_ids)` / `get_tweet_detail(tweet_id)` | `/twitter/tweets`, `/twitter/tweet/detail` | Batch up to 50 tweets or single tweet detail |
+| `advanced_search(query, ...)` | `/twitter/tweet/advanced_search` | Full X search syntax (`Latest` / `Top`) |
+| `get_tweet_replies(...)` / `get_tweet_thread_context(...)` / `get_tweet_quotes(...)` / `get_tweet_retweeters(...)` | `/twitter/tweet/*` | Direct replies, conversation threads, quotes, retweeters |
+| `get_list_info(...)` / `get_list_tweets(...)` / `get_list_members(...)` / `get_list_followers(...)` | `/twitter/list/*` | X List metadata, timeline, members, subscribers |
+| `get_community_info(...)` / `get_community_tweets(...)` / `get_community_members(...)` | `/twitter/community/*` | X Community metadata, posts, members |
+| `get_trends(tab=None)` | `/twitter/trends` | Trending topics (`trending`, `news`, `sports`, `entertainment`) |
+| `get_space_detail(space_id)` | `/twitter/spaces/detail` | Audio Space metadata and participants |
+| `request(path, ...)` | Any `/twitter/*` or `/v1/*` path | Low-level GET helper |
+
+## Error Handling & x402 Base USDC
+
+```python
+from xfeedapi import (
+    APIError,
+    AuthenticationError,
+    InsufficientCreditsError,
+    PaymentRequiredError,
+    RateLimitError,
+    XFeedClient,
+)
+
+with XFeedClient(allow_unauthenticated=True) as client:
+    try:
+        client.get_trends()
+    except PaymentRequiredError as exc:
+        print("x402 PAYMENT-REQUIRED:", exc.payment_required)
+    except AuthenticationError as exc:
+        print("Invalid API key:", exc.message)
+    except InsufficientCreditsError as exc:
+        print("Top up credits:", exc.message)
+    except RateLimitError as exc:
+        print(f"Rate limited; retry after {exc.retry_after}s")
+    except APIError as exc:
+        print(f"API error {exc.status_code} ({exc.code}): {exc.message}")
+```
+
+## License
+
+[MIT](LICENSE)
