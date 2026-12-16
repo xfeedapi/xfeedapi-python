@@ -1,6 +1,9 @@
 # xfeedapi
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/xfeedapi/xfeedapi-python/blob/main/notebooks/x_feed_analysis_and_monitoring.ipynb)
+[![Context7](https://img.shields.io/badge/Context7-Indexed-0ea5e9)](https://context7.com/xfeedapi/xfeedapi-python)
+[![Python CI](https://github.com/xfeedapi/xfeedapi-python/actions/workflows/ci.yml/badge.svg)](https://github.com/xfeedapi/xfeedapi-python/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Official Python SDK for **[XFeedAPI](https://xfeedapi.com)** — Public X (Twitter) Data API with sync & async `httpx` clients, 1-line `twitterapi.io` drop-in compatibility, non-expiring PAYG credits ($0.060–$0.080/1K tweets, $0.010/1K followers), 50% cache-hit discounts, Fair Empty `$0` protection, and accountless x402 Base USDC pay-per-request support.
 
@@ -20,7 +23,7 @@ Requires Python 3.9+.
 
 ## Quickstart
 
-Create an API key (`xf_...`) at https://xfeedapi.com (includes **10,000 free trial credits**, no credit card required) and set `XFEEDAPI_API_KEY`:
+Create an API key (`xf_...`) at https://xfeedapi.com (includes **5,000 free trial credits**, no credit card required) and set `XFEEDAPI_API_KEY`:
 
 ```python
 from xfeedapi import XFeedClient
