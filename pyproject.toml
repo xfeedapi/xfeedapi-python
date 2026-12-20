@@ -22,6 +22,9 @@ keywords = [
   "ai-agents",
   "x402",
   "sdk",
+  "twitterapi-io-alternative",
+  "twitterapi-io-migration",
+  "twitter-mcp",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",

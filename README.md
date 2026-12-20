@@ -44,6 +44,40 @@ with XFeedClient() as client:
     print("Found tweets:", len(search["tweets"]), "Next cursor:", search.get("next_cursor"))
 ```
 
+## Migrating from twitterapi.io (HTTP 410)
+
+Effective December 19, 2026, `https://api.twitterapi.io` permanently returns `HTTP 410 Gone` (`service_discontinued`).
+
+**Option A — 1-line base URL swap with existing `httpx` / `requests` code:**
+
+```python
+import os
+import httpx
+
+BASE_URL = os.getenv("TWITTER_API_BASE_URL", "https://api.xfeedapi.com")
+resp = httpx.get(
+    f"{BASE_URL}/twitter/user/last_tweets",
+    params={"userName": "openai"},
+    headers={"X-API-Key": os.environ["XFEEDAPI_API_KEY"]},
+    timeout=30,
+)
+resp.raise_for_status()
+data = resp.json()
+```
+
+**Option B — Sync / Async `xfeedapi` client:**
+
+```python
+from xfeedapi import XFeedClient
+
+with XFeedClient() as client:  # reads XFEEDAPI_API_KEY
+    timeline = client.get_user_last_tweets("openai", include_replies=False)
+```
+
+- **Scope:** 37 compatible public read-only `/twitter/*` routes across 24 actions. Posting/writes, account login/cookies, DMs, `/oapi/my/info`, `/twitter/article`, and WebSocket/Webhook streams fall outside XFeedAPI scope (use Official X API v2 for write/DM workloads).
+- **Billing & Trial:** `5,000` free trial credits (14 days, no card), `+20%` first top-up bonus (cap `500,000 cr`), Whop (Card/Apple Pay), direct Alipay (CNY), NOWPayments Crypto (`+2%`), and accountless x402 Base Mainnet USDC.
+- **Guide:** <https://xfeedapi.com/docs/twitterapi-io-migration>
+
 ## Async Client & Batch Hydration
 
 ```python
