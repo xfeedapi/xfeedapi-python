@@ -1,11 +1,12 @@
 # xfeedapi
 
+[![PyPI version](https://img.shields.io/pypi/v/xfeedapi.svg)](https://pypi.org/project/xfeedapi/)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/xfeedapi/xfeedapi-python/blob/main/notebooks/x_feed_analysis_and_monitoring.ipynb)
 [![Context7](https://img.shields.io/badge/Context7-Indexed-0ea5e9)](https://context7.com/xfeedapi/xfeedapi-python)
 [![Python CI](https://github.com/xfeedapi/xfeedapi-python/actions/workflows/ci.yml/badge.svg)](https://github.com/xfeedapi/xfeedapi-python/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Official Python SDK for **[XFeedAPI](https://xfeedapi.com)** — Public X (Twitter) Data API with sync & async `httpx` clients, 1-line `twitterapi.io` drop-in compatibility, non-expiring PAYG credits ($0.060–$0.080/1K tweets, $0.010/1K followers), 50% cache-hit discounts, Fair Empty `$0` protection, and accountless x402 Base USDC pay-per-request support.
+Official Python SDK for **[XFeedAPI](https://xfeedapi.com)** — Public X (Twitter) Data API with sync & async `httpx` clients, 1-line `twitterapi.io` drop-in compatibility, non-expiring PAYG credits ($0.120/1K timelines, $0.100/1K batch IDs, $0.250/1K search, $0.180/1K single profiles, $0.030/1K batch profiles & followers), 50% cache-hit discounts, Fair Empty `$0` protection, and accountless x402 Base USDC pay-per-request support.
 
 - **Website & Dashboard:** https://xfeedapi.com
 - **API Reference & OpenAPI 3.1:** https://xfeedapi.com/docs
@@ -75,8 +76,8 @@ with XFeedClient() as client:  # reads XFEEDAPI_API_KEY
 ```
 
 - **Scope:** 37 compatible public read-only `/twitter/*` routes across 24 actions. Posting/writes, account login/cookies, DMs, `/oapi/my/info`, `/twitter/article`, and WebSocket/Webhook streams fall outside XFeedAPI scope (use Official X API v2 for write/DM workloads).
-- **Billing & Trial:** `5,000` free trial credits (14 days, no card), `+20%` first top-up bonus (cap `500,000 cr`), Whop (Card/Apple Pay), direct Alipay (CNY), NOWPayments Crypto (`+2%`), and accountless x402 Base Mainnet USDC.
-- **Guide:** <https://xfeedapi.com/docs/twitterapi-io-migration>
+- **Billing & Trial:** `5,000` free trial credits (14 days, no card, `0.2 QPS`, `5` search calls/day); paid `4–20 QPS` (`Starter` `$10` to `Volume` `$250`, `+20%` / `30M` credits); `+10%` first top-up bonus on `$25+` packs (cap `250,000 cr`); Whop (Card/Apple Pay), direct Alipay (CNY), NOWPayments Crypto (`+5%`), and accountless x402 Base Mainnet USDC.
+- **Guides:** [n8n, Dify & MCP Migration](https://xfeedapi.com/docs/n8n-dify-twitter-api-migration) · [Agent Playbook (`/migrate.md`)](https://xfeedapi.com/migrate.md) · [Compare Alternatives (`/vs`)](https://xfeedapi.com/vs) · [Full Migration Guide](https://xfeedapi.com/docs/twitterapi-io-migration)
 
 ## Async Client & Batch Hydration
 
